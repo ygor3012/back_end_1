@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<body>
+    <h2>Calculadora Simples</h2>
+
+    <input type="number" id="num1" placeholder="Número 1">
+    <input type="number" id="num2" placeholder="Número 2">
+
+    <select id="operacao">
+        <option value="+">Soma</option>
+        <option value="-">Subtração</option>
+        <option value="*">Multiplicação</option>
+        <option value="/">Divisão</option>
+    </select>
+
+    <button onclick=calcular()>Calcular</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular(){
+
+        let n1 = Number(document.getElementById("num1").value);
+        let n2 = Number(document.getElementById("num2").value);
+        let op = document.getElementById("operacao").value;
+        let resultado;
+
+        switch(op){
+            case "+":
+            resultado = n1 + n2;
+            break;
+            case "-":
+            resultado = n1 - n2;
+            break
+            case "*": 
+            resultado = n1 * n2;
+            break
+            case "/": 
+            resultado = n1 / n2;
+            break
+            default:resultado = "Operação inválida"
+        }
+        document.getElementById("resultado").innerText = "O resultado é: " + resultado;
+    }
+            </script>
+
+    
+</body>
+</html>
